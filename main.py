@@ -3,8 +3,16 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="Riwaa readiness")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://tm-prod.dreamflow.cloud"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 class Reading(BaseModel):
     day: Annotated[float, Field(ge=0, allow_inf_nan=False)]
